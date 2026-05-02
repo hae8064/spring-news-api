@@ -1,0 +1,41 @@
+server:
+  port: 3000
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:news_api}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  mail:
+    from: ${SMTP_FROM:}
+  naver:
+    client-id: ${NAVER_CLIENT_ID:}
+    client-secret: ${NAVER_CLIENT_SECRET:}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+  jwt:
+    access-secret: ${JWT_ACCESS_SECRET_KEY:default-access-secret-key-change-me}
+    refresh-secret: ${JWT_REFRESH_SECRET_KEY:default-refresh-secret-key-change-me}
+    access-expiration: 3600000
+    refresh-expiration: 604800000
